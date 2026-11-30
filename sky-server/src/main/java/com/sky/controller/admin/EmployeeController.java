@@ -86,8 +86,12 @@ public class EmployeeController {
         log.info("分页查询员工：{}", employeePageQueryDTO);
         PageResult pageResult = employeeService.pageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
-
-
+    }
+    @PostMapping("/status/{status}")
+    public Result startOrStop(@PathVariable Integer status,long id){
+        log.info("修改员工状态：{},{}", status, id);
+        employeeService.startOrStop(status, id);
+        return Result.success();
 
     }
 
