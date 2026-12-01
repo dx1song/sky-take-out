@@ -8,7 +8,8 @@ import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
-import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Mapper
 public interface CategoryMapper {
@@ -39,4 +40,10 @@ public interface CategoryMapper {
     @Select("select id, name, type, sort, status, create_time, update_time, create_user, update_user " +
             "from category where id = #{id}")
     CategoryDTO getById(Long id);
+    /**
+     * 根据类型查询分类
+     * @param type 分类类型 1菜品分类 2套餐分类
+     * @return
+     */
+    List<Category> list(Integer type);
 }
