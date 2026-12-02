@@ -14,6 +14,8 @@ import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.Map;
 
 @Aspect
 @Component
@@ -38,6 +40,11 @@ public class AutoFillAspect {
             return;
         }
         Object entity = args[0];
+        //自动填充只针对实体对象，集合/Map参数无法反射 setter，直接跳过
+        if (entity instanceof Collection || entity instanceof Map) {
+            log.info("第一个参数不是实体对象，跳过自动填充");
+            return;
+        }
         LocalDateTime now = LocalDateTime.now();
         long currentId = BaseContext.getCurrentId();
         if (operationType == OperationType.INSERT) {

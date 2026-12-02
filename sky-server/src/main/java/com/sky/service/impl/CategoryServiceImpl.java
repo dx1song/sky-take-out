@@ -2,6 +2,7 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.MessageConstant;
 import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
@@ -37,6 +38,14 @@ public class CategoryServiceImpl implements CategoryService {
         categoryMapper.update(category);
     }
     public void delete(Long id) {
+        CategoryDTO category = categoryMapper.getById(id);
+        //CATEGORY_BE_RELATED_BY_SETMEAL = "当前分类关联了套餐,不能删除";
+        if (category.getType().equals(1)) {
+            throw new RuntimeException(MessageConstant.CATEGORY_BE_RELATED_BY_DISH);
+        }
+        if (category.getType().equals(2)) {
+            throw new RuntimeException(MessageConstant.CATEGORY_BE_RELATED_BY_SETMEAL);
+        }
         categoryMapper.delete(id);
     }
     public CategoryDTO getById(Long id) {

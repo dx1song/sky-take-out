@@ -69,4 +69,11 @@ public class DishController {
         dishService.startOrStop(status, id);
         return Result.success();
     }
+    @GetMapping("/list")
+    @ApiOperation("根据条件查询菜品")
+    public Result<List<DishVO>> list(DishPageQueryDTO dishPageQueryDTO){
+        log.info("根据条件查询菜品：{}", dishPageQueryDTO);
+        List<DishVO> dishVOList = dishService.list(dishPageQueryDTO);
+        return Result.success(dishVOList);
+    }
 }

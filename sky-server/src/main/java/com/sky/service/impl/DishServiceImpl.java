@@ -107,6 +107,10 @@ public class DishServiceImpl implements DishService {
         Dish dish = Dish.builder().id(id).status(status).build();
         dishMapper.update(dish);
     }
+    public List<DishVO> list(DishPageQueryDTO dishPageQueryDTO) {
+        List<DishVO> dishVOList = dishMapper.list(dishPageQueryDTO);
+        return dishVOList;
+    }
 
 
 
