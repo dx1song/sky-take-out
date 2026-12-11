@@ -16,13 +16,12 @@ import com.sky.mapper.SetmealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
 import com.sky.vo.DishVO;
-import jdk.jshell.Snippet;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.IllegalFormatCodePointException;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -109,6 +108,30 @@ public class DishServiceImpl implements DishService {
     }
     public List<DishVO> list(DishPageQueryDTO dishPageQueryDTO) {
         List<DishVO> dishVOList = dishMapper.list(dishPageQueryDTO);
+        return dishVOList;
+    }
+
+    /**
+     * 条件查询菜品和口味
+     * @param dish
+     * @return
+     */
+    public List<DishVO> listWithFlavor(Dish dish) {
+        List<Dish> dishList = dishMapper.listByCondition(dish);
+
+        List<DishVO> dishVOList = new ArrayList<>();
+
+        for (Dish d : dishList) {
+            DishVO dishVO = new DishVO();
+            BeanUtils.copyProperties(d,dishVO);
+
+            //根据菜品id查询对应的口味
+            List<DishFlavor> flavors = dishFlavorMapper.getByDishId(d.getId());
+
+            dishVO.setFlavors(flavors);
+            dishVOList.add(dishVO);
+        }
+
         return dishVOList;
     }
 

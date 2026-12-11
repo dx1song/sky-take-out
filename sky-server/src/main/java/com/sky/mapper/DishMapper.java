@@ -30,4 +30,11 @@ public interface DishMapper {
     void update(Dish dish);
 
     List<DishVO> list(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 根据条件查询菜品（C端使用，返回菜品实体）
+     * @param dish
+     * @return
+     */
+    List<Dish> listByCondition(Dish dish);
 }
