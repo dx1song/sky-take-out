@@ -1,0 +1,27 @@
+# 使用说明：
+# 1. 复制本文件为 application-dev.yml
+# 2. 把下面的占位符替换为你自己的真实配置
+# 3. application-dev.yml 已被 .gitignore 忽略，不会提交到 Git
+
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: sky_take_out
+    username: root
+    password: your-db-password
+  redis:
+    host: localhost
+    port: 6379
+    password: your-redis-password
+    database: 0
+  alioss:
+    # 只写域名，不要带 http:// 或 https://（AliOssUtil 会自动拼接协议头）
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: your-access-key-id
+    access-key-secret: your-access-key-secret
+    bucket-name: your-bucket-name
+  wechat:
+    appid: your-wechat-appid
+    secret: your-wechat-secret

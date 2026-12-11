@@ -4,3 +4,5 @@
 *.class
 *Test.java
 **/test/
+# 本地敏感配置，不提交（模板见 application-dev.yml.example）
+sky-server/src/main/resources/application-dev.yml
